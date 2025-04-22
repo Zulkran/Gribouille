@@ -9,7 +9,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
 
@@ -53,6 +57,28 @@ public class App extends Application {
 
                 prevX = x;
                 prevY = y;
+        	}
+        });
+        
+        Pane pane = (Pane) dessin.getParent();
+        
+        pane.addEventFilter(MouseEvent.MOUSE_PRESSED, new EventHandler<MouseEvent>() {
+        	@Override
+        	public void handle(MouseEvent evt) {
+        		if(evt.getButton() == MouseButton.SECONDARY) {
+                    Circle c = new Circle(evt.getX(), evt.getY(), 5, Color.BLACK);
+                    
+                    c.setMouseTransparent(true);
+
+                    pane.getChildren().add(c);
+
+                    evt.consume();
+                    
+                    double x = evt.getX();
+                    double y = evt.getY();
+                    prevX = x;
+                    prevY = y;
+        		}
         	}
         });
     }
