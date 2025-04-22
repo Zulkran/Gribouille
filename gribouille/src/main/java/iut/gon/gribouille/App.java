@@ -47,8 +47,12 @@ public class App extends Application {
         dessin.addEventFilter(MouseEvent.MOUSE_DRAGGED, new EventHandler<MouseEvent>() {
         	@Override
         	public void handle(MouseEvent evt) {
-        		
-        		dessin.getGraphicsContext2D().strokeLine(prevX, prevY, evt.getX(), evt.getY());
+        		double x = evt.getX();
+                double y = evt.getY();
+                dessin.getGraphicsContext2D().strokeLine(prevX, prevY, x, y);
+
+                prevX = x;
+                prevY = y;
         	}
         });
     }
