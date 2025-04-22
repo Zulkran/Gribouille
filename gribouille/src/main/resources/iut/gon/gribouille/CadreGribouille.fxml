@@ -145,9 +145,9 @@
       </VBox>
    </right>
    <center>
-      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <Pane BorderPane.alignment="CENTER">
          <children>
-            <Canvas height="200.0" layoutX="155.0" layoutY="44.0" width="200.0" />
+            <Canvas height="350.0" layoutX="2.0" layoutY="2.0" width="492.0" />
          </children>
       </Pane>
    </center>
