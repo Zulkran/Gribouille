@@ -64,11 +64,8 @@ public class Controller implements Initializable{
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		System.out.println("entré");
-		canvas.setHeight(layout.getPrefHeight());
-		canvas.setWidth(layout.getPrefWidth());
-		canvas.setLayoutX(layout.getLayoutX());
-		canvas.setLayoutY(layout.getLayoutY());
+		canvas.widthProperty().bind(layout.widthProperty());
+		canvas.heightProperty().bind(layout.heightProperty());
 	}
 	
 	
