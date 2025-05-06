@@ -2,6 +2,7 @@ package iut.gon.gribouille;
 
 import java.io.IOException;
 
+import iut.gon.gribouille.modele.*;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -19,11 +20,16 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     private static Scene scene;
+    private static Controller controller;
 
     @Override
     public void start(Stage stage) throws IOException {
+    	Dessin dessin = new Dessin();
     	
         scene = new Scene(loadFXML("CadreGribouille"), 640, 480);
+        
+        controller.setDessin(dessin);
+        
         stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest(event -> {
@@ -40,7 +46,9 @@ public class App extends Application {
 
     private static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
+        Parent root = fxmlLoader.load();
+        controller = fxmlLoader.getController();
+        return root;
     }
 
     public static void main(String[] args) {

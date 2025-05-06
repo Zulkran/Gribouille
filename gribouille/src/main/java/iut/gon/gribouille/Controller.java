@@ -1,8 +1,10 @@
 package iut.gon.gribouille;
 
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
+import iut.gon.gribouille.modele.*;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -18,6 +20,7 @@ public class Controller implements Initializable{
 	
 	private double prevX;
 	private double prevY;
+	private Dessin dessin;
 
 
     @FXML
@@ -62,16 +65,26 @@ public class Controller implements Initializable{
     @FXML
     private Canvas canvas;
 
+    private Trace actualTrace;
+
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		canvas.widthProperty().bind(layout.widthProperty());
 		canvas.heightProperty().bind(layout.heightProperty());
+		canvas.widthProperty().addListener((obs, oldVal, newVal) -> {
+			redessine();
+		});
+		canvas.heightProperty().addListener((obs, oldVal, newVal) -> {
+			redessine();
+		});
 	}
 	
 	
 	public void onMousePressed(MouseEvent evt) {
         prevX = evt.getX();
         prevY = evt.getY();
+        actualTrace = new Trace(1, "black", evt.getX(), evt.getY());
+        dessin.addFigure(actualTrace);
 	}
 	
 
@@ -79,8 +92,20 @@ public class Controller implements Initializable{
 		double x = evt.getX();
         double y = evt.getY();
         canvas.getGraphicsContext2D().strokeLine(prevX, prevY, x, y);
+        actualTrace.addPoint(new Point(x, y));
 
         prevX = x;
         prevY = y;
+	}
+	
+	public void setDessin(Dessin dessin) {
+		this.dessin = dessin;
+	}
+	
+	public void redessine() {
+		List<Figure> listeFigure = dessin.getFigures();
+		for(int i = 0; i < listeFigure.size(); i++) {
+			;
+		}
 	}
 }

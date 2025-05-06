@@ -144,11 +144,11 @@
          </children>
       </VBox>
    </right>
-   <left>
+   <center>
       <Pane fx:id="layout" prefHeight="354" prefWidth="495" BorderPane.alignment="CENTER">
          <children>
-            <Canvas fx:id="canvas" height="349.0" layoutX="2.0" layoutY="2.0" width="493.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" />
+            <Canvas fx:id="canvas" height="349.0" layoutX="2.0" layoutY="2.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" width="493.0" />
          </children>
       </Pane>
-   </left>
+   </center>
 </BorderPane>
