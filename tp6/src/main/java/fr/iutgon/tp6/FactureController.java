@@ -28,27 +28,53 @@ import java.util.Random;
 import java.util.ResourceBundle;
 
 public class FactureController implements Initializable {
-  public TableView<Ligne> table;
-  public TableColumn<Ligne, Integer> qte;
-  public TableColumn<Ligne, Produit> produit;
-  public TableColumn<Ligne, Number> prixUnitaire;
-  public TableColumn<Ligne, Number> totalHT;
-  public TableColumn<Ligne, Number> totalTTC;
-  public TextField sommeFacture;
+	public TableView<Ligne> table;
+	public TableColumn<Ligne, Integer> qte;
+	public TableColumn<Ligne, Produit> produit;
+	public TableColumn<Ligne, Number> prixUnitaire;
+	public TableColumn<Ligne, Number> totalHT;
+	public TableColumn<Ligne, Number> totalTTC;
+	public TextField sommeFacture;
 
-  /**
+	/**
    Called to initialize a controller after its root element has been completely processed.
 
    @param location  The location used to resolve relative paths for the root object, or
    {@code null} if the location is not known.
    @param resources The resources used to localize the root object, or {@code null} if
-   */
-  @Override
-  public void initialize(URL location, ResourceBundle resources) {
-    //TODO préparer la table
-  }
+	 */
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		qte.setCellValueFactory(cellData -> cellData.getValue().qteProperty().asObject());
 
-  public void onAjouter(ActionEvent actionEvent) {
-    //TODO ajouter un produit aléatoire à la table
-  }
+		produit.setCellValueFactory(cellData ->
+		Bindings.select(cellData.getValue().produitProperty(), "nom")
+				);
+
+		prixUnitaire.setCellValueFactory(cellData ->
+		Bindings.selectFloat(cellData.getValue().produitProperty(), "prix")
+				);
+
+		totalHT.setCellValueFactory(cellData -> cellData.getValue().totalHTProperty());
+
+		totalTTC.setCellValueFactory(cellData -> cellData.getValue().totalTTCProperty());
+
+		sommeFacture.textProperty().bind(
+				Bindings.createStringBinding(() ->
+				String.format("%.2f €",
+						table.getItems().stream()
+						.mapToDouble(l -> l.getTotalTTC().doubleValue())
+						.sum()
+						),
+				table.getItems()
+						)
+				);
+	}
+
+	public void onAjouter(ActionEvent actionEvent) {
+		Random rand = new Random();
+		Ligne ligne = new Ligne(rand.nextInt(2)+1, new FabriqueProduits().getProduits().get(rand.nextInt(2)+1));
+
+		table.getItems().add(ligne);
+	}
 }
