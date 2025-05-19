@@ -16,7 +16,14 @@ public class Ligne {
 
   /** Construit une ligne de facture */
   public Ligne(int qte, Produit produit) {
-    //TODO préparer la ligne
+	  this.qte = new SimpleIntegerProperty(qte);
+	   this.produit = new SimpleObjectProperty<>(produit);
+
+	   NumberExpression prix = Bindings.selectFloat(this.produit, "prix");
+
+
+	   this.totalHT = this.qte.multiply(prix);
+	   this.totalTTC = Bindings.createFloatBinding(() -> this.totalHT.getValue().floatValue() * this.produit.get().getTva(), this.totalHT, this.produit);
   }
 
   @Override
