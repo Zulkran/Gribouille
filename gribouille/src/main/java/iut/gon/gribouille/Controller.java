@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import iut.gon.gribouille.modele.*;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -21,6 +22,8 @@ public class Controller implements Initializable{
 	private double prevX;
 	private double prevY;
 	private Dessin dessin;
+	private final SimpleDoubleProperty coordX = new SimpleDoubleProperty();
+	private final SimpleDoubleProperty coordY = new SimpleDoubleProperty();
 
 
     @FXML
@@ -77,6 +80,14 @@ public class Controller implements Initializable{
 		canvas.heightProperty().addListener((obs, oldVal, newVal) -> {
 			redessine();
 		});
+		
+		X.textProperty().bind(coordX.asString("%.2f"));
+		Y.textProperty().bind(coordY.asString("%.2f"));
+		
+		layout.addEventHandler(MouseEvent.MOUSE_MOVED, event -> {
+			coordX.set(event.getX());
+			coordY.set(event.getY());
+        });
 	}
 	
 	
@@ -85,6 +96,10 @@ public class Controller implements Initializable{
         prevY = evt.getY();
         actualTrace = new Trace(1, "black", evt.getX(), evt.getY());
         dessin.addFigure(actualTrace);
+        
+        //mise à jour coordonné même lors du pression sur la souris
+        coordX.set(evt.getX());
+		coordY.set(evt.getY());
 	}
 	
 
@@ -96,6 +111,9 @@ public class Controller implements Initializable{
 
         prevX = x;
         prevY = y;
+        
+        coordX.set(evt.getX());
+		coordY.set(evt.getY());
 	}
 	
 	public void setDessin(Dessin dessin) {

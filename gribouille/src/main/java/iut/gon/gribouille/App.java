@@ -30,6 +30,7 @@ public class App extends Application {
         
         controller.setDessin(dessin);
         
+        stage.setTitle(dessin.getNomDuFichier());
         stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest(event -> {
