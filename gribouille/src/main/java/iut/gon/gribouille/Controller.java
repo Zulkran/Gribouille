@@ -103,9 +103,13 @@ public class Controller implements Initializable{
 	}
 	
 	public void redessine() {
+		canvas.getGraphicsContext2D().clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
 		List<Figure> listeFigure = dessin.getFigures();
 		for(int i = 0; i < listeFigure.size(); i++) {
-			;
+			List<Point> fig = listeFigure.get(i).getPoints();
+			for(int j = 0; j < fig.size()-1; j++) {
+				canvas.getGraphicsContext2D().strokeLine(fig.get(j).getX(), fig.get(j).getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
+			}
 		}
 	}
 }
