@@ -1,22 +1,17 @@
 package fr.iutgon.tp6;
 
 import fr.iutgon.tp6.modele.FabriqueProduits;
+import fr.iutgon.tp6.modele.FormattedCell;
 import fr.iutgon.tp6.modele.Ligne;
 import fr.iutgon.tp6.modele.Produit;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.NumberExpression;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.SimpleFloatProperty;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.value.ObservableNumberValue;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.css.PseudoClass;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
-import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TableView;
@@ -108,6 +103,10 @@ public class FactureController implements Initializable {
 			            return param.getValue().totalTTCProperty();
 			        }
 			    });
+		
+		prixUnitaire.setCellFactory(cell -> new FormattedCell());
+		totalHT.setCellFactory(cell -> new FormattedCell());
+		totalTTC.setCellFactory(cell -> new FormattedCell());
 		
 		sommeFacture.textProperty().bind(Bindings.format("%.2f €", sommeTotale));
 	}
