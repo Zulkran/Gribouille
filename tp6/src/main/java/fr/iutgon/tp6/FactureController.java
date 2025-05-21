@@ -28,6 +28,7 @@ import javafx.util.StringConverter;
 import javafx.util.converter.IntegerStringConverter;
 
 import java.net.URL;
+import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
 
@@ -49,7 +50,30 @@ public class FactureController implements Initializable {
 	 */
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
+		qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
 		qte.setCellFactory(cell -> new TextFieldTableCell<>(new IntegerStringConverter()));
+		
+		ObservableList<Produit> listeProduits = FXCollections.observableList(FabriqueProduits.getProduits());
+		
+		StringConverter<Produit> produitConverter = new StringConverter<Produit>() {
+			@Override
+			public String toString(Produit prod) {
+				return prod.getNom();
+			}
+			
+			@Override
+			public Produit fromString(String nom) {
+				List<Produit> listProd = new FabriqueProduits().getProduits();
+				for(int i = 0; i < listProd.size(); i++) {
+					if(listProd.get(i).getNom() == nom) {
+						return listProd.get(i);
+					}
+				}
+				return null;
+			}
+		};
+		
+		produit.setCellFactory(ChoiceBoxTableCell.forTableColumn(produitConverter, listeProduits));
 		
 		produit.setCellValueFactory(
 			    new Callback<TableColumn.CellDataFeatures<Ligne, Produit>, ObservableValue<Produit>>() {

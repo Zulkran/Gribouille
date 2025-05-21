@@ -76,4 +76,5 @@ public class Produit {
     result = 31 * result + (tva != +0.0f ? Float.floatToIntBits(tva) : 0);
     return result;
   }
+  
 } // public class Produit
