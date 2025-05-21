@@ -5,7 +5,10 @@ import fr.iutgon.tp6.modele.Ligne;
 import fr.iutgon.tp6.modele.Produit;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.NumberExpression;
+import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
+import javafx.beans.property.SimpleFloatProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -14,6 +17,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.ChoiceBoxTableCell;
@@ -45,30 +49,43 @@ public class FactureController implements Initializable {
 	 */
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		qte.setCellValueFactory(cellData -> cellData.getValue().qteProperty().asObject());
-
-		produit.setCellValueFactory(cellData ->
-		Bindings.select(cellData.getValue().produitProperty(), "nom")
-				);
-
-		prixUnitaire.setCellValueFactory(cellData ->
-		Bindings.selectFloat(cellData.getValue().produitProperty(), "prix")
-				);
-
-		totalHT.setCellValueFactory(cellData -> cellData.getValue().totalHTProperty());
-
-		totalTTC.setCellValueFactory(cellData -> cellData.getValue().totalTTCProperty());
+		qte.setCellFactory(cell -> new TextFieldTableCell<>(new IntegerStringConverter()));
+		
+		produit.setCellValueFactory(
+			    new Callback<TableColumn.CellDataFeatures<Ligne, Produit>, ObservableValue<Produit>>() {
+			        @Override
+			        public ObservableValue<Produit> call(CellDataFeatures<Ligne, Produit> param) {
+			            return param.getValue().produitProperty();
+			        }
+			    });
+		
+		prixUnitaire.setCellValueFactory(
+			    new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+					@Override
+			        public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+			        	return param.getValue().getProduit().prixProperty();
+			        }
+			    });
+		
+		totalHT.setCellValueFactory(
+			    new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+			        @Override
+			        public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+			            return param.getValue().totalHTProperty();
+			        }
+			    });
+		
+		totalTTC.setCellValueFactory(
+			    new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+			        @Override
+			        public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+			            return param.getValue().totalTTCProperty();
+			        }
+			    });
 
 		sommeFacture.textProperty().bind(
-				Bindings.createStringBinding(() ->
-				String.format("%.2f €",
-						table.getItems().stream()
-						.mapToDouble(l -> l.getTotalTTC().doubleValue())
-						.sum()
-						),
-				table.getItems()
-						)
-				);
+				Bindings.createStringBinding(() -> 
+				String.format("%.2f €", table.getItems().stream().mapToDouble(l -> l.getTotalTTC().doubleValue()).sum()),table.getItems()));
 	}
 
 	public void onAjouter(ActionEvent actionEvent) {
