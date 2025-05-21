@@ -9,6 +9,7 @@ import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.SimpleFloatProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.value.ObservableNumberValue;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -40,7 +41,8 @@ public class FactureController implements Initializable {
 	public TableColumn<Ligne, Number> totalHT;
 	public TableColumn<Ligne, Number> totalTTC;
 	public TextField sommeFacture;
-
+	
+	private NumberExpression sommeTotale = new SimpleFloatProperty(0);
 	/**
    Called to initialize a controller after its root element has been completely processed.
 
@@ -106,10 +108,8 @@ public class FactureController implements Initializable {
 			            return param.getValue().totalTTCProperty();
 			        }
 			    });
-
-		sommeFacture.textProperty().bind(
-				Bindings.createStringBinding(() -> 
-				String.format("%.2f €", table.getItems().stream().mapToDouble(l -> l.getTotalTTC().doubleValue()).sum()),table.getItems()));
+		
+		sommeFacture.textProperty().bind(Bindings.format("%.2f €", sommeTotale));
 	}
 
 	public void onAjouter(ActionEvent actionEvent) {
@@ -117,5 +117,9 @@ public class FactureController implements Initializable {
 		Ligne ligne = new Ligne(rand.nextInt(2)+1, new FabriqueProduits().getProduits().get(rand.nextInt(2)+1));
 
 		table.getItems().add(ligne);
+		
+		sommeTotale = Bindings.add(sommeTotale, ligne.totalTTCProperty());
+		
+		sommeFacture.textProperty().bind(Bindings.format("%.2f €", sommeTotale));
 	}
 }
