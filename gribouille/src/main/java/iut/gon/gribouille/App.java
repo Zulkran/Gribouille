@@ -2,7 +2,10 @@ package iut.gon.gribouille;
 
 import java.io.IOException;
 
+<<<<<<< HEAD
 import iut.gon.gribouille.modele.*;
+=======
+>>>>>>> gribouille_tp2
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -20,6 +23,7 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     private static Scene scene;
+<<<<<<< HEAD
     private static Controller controller;
 
     @Override
@@ -31,6 +35,16 @@ public class App extends Application {
         controller.setDessin(dessin);
         
         stage.setTitle(dessin.getNomDuFichier());
+=======
+    private double prevX;
+    private double prevY;
+    Canvas dessin;
+
+    @Override
+    public void start(Stage stage) throws IOException {
+        scene = new Scene(loadFXML("CadreGribouille"), 640, 480);
+        dessin = (Canvas) scene.lookup("Canvas");
+>>>>>>> gribouille_tp2
         stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest(event -> {
@@ -39,6 +53,29 @@ public class App extends Application {
             	event.consume();
             }
         });
+<<<<<<< HEAD
+=======
+        
+        dessin.addEventFilter(MouseEvent.MOUSE_PRESSED, new EventHandler<MouseEvent>() {
+        	@Override
+        	public void handle(MouseEvent event) {
+        		prevX = event.getX();
+        		prevY = event.getY();
+        	}
+        });
+        
+        dessin.addEventFilter(MouseEvent.MOUSE_DRAGGED, new EventHandler<MouseEvent>() {
+        	@Override
+        	public void handle(MouseEvent evt) {
+        		double x = evt.getX();
+                double y = evt.getY();
+                dessin.getGraphicsContext2D().strokeLine(prevX, prevY, x, y);
+
+                prevX = x;
+                prevY = y;
+        	}
+        });
+>>>>>>> gribouille_tp2
     }
 
     static void setRoot(String fxml) throws IOException {

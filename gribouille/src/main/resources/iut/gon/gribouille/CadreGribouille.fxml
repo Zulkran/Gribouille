@@ -20,7 +20,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
+<<<<<<< HEAD
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.Controller">
+=======
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
+>>>>>>> gribouille_tp2
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
@@ -102,7 +106,11 @@
                </children>
             </HBox>
             <Label text="Outil" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+<<<<<<< HEAD
             <Label fx:id="couleur" text="Couleur" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+=======
+            <Label text="Couleur" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+>>>>>>> gribouille_tp2
          </children>
          <BorderPane.margin>
             <Insets left="10.0" />
@@ -145,9 +153,15 @@
       </VBox>
    </right>
    <center>
+<<<<<<< HEAD
       <Pane fx:id="layout" prefHeight="354" prefWidth="495" BorderPane.alignment="CENTER">
          <children>
             <Canvas fx:id="canvas" height="349.0" layoutX="2.0" layoutY="2.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" width="493.0" />
+=======
+      <Pane BorderPane.alignment="CENTER">
+         <children>
+            <Canvas height="350.0" layoutX="2.0" layoutY="2.0" width="492.0" />
+>>>>>>> gribouille_tp2
          </children>
       </Pane>
    </center>
