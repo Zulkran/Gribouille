@@ -8,17 +8,10 @@ import iut.gon.gribouille.modele.*;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.control.ColorPicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 
 public class Controller implements Initializable{
 	
@@ -44,9 +37,13 @@ public class Controller implements Initializable{
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		
 		statutController.X.textProperty().bind(precX.asString("%.2f"));
 		statutController.Y.textProperty().bind(precY.asString("%.2f"));
+		
+		menusController.setControleur(this);
+		couleursController.setControleur(this);
+		statutController.setControleur(this);
+		dessinController.setControleur(this);
 	}
 	
 	
@@ -77,5 +74,16 @@ public class Controller implements Initializable{
 	
 	public void setDessin(Dessin dessin) {
 		this.dessin = dessin;
+	}
+	
+	public void redessine() {
+		dessinController.canvas.getGraphicsContext2D().clearRect(0, 0, dessinController.canvas.getWidth(), dessinController.canvas.getHeight());
+		List<Figure> listeFigure = dessin.getFigures();
+		for(int i = 0; i < listeFigure.size(); i++) {
+			List<Point> fig = listeFigure.get(i).getPoints();
+			for(int j = 0; j < fig.size()-1; j++) {
+				dessinController.canvas.getGraphicsContext2D().strokeLine(fig.get(j).getX(), fig.get(j).getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
+			}
+		}
 	}
 }

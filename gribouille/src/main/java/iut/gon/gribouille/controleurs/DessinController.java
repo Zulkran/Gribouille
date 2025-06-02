@@ -27,15 +27,15 @@ public class DessinController implements Initializable {
 		canvas.widthProperty().bind(layout.widthProperty());
 		canvas.heightProperty().bind(layout.heightProperty());
 		canvas.widthProperty().addListener((obs, oldVal, newVal) -> {
-			redessine();
+			controller.redessine();
 		});
 		canvas.heightProperty().addListener((obs, oldVal, newVal) -> {
-			redessine();
+			controller.redessine();
 		});
 		
 		layout.addEventHandler(MouseEvent.MOUSE_MOVED, event -> {
-			precX.set(event.getX());
-			precY.set(event.getY());
+			controller.precX.set(event.getX());
+			controller.precY.set(event.getY());
         });
 	}
 	
@@ -43,15 +43,5 @@ public class DessinController implements Initializable {
         this.controller = controleur;
     }
     
-	public void redessine() {
-		canvas.getGraphicsContext2D().clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
-		List<Figure> listeFigure = Controller.dessin.getFigures();
-		for(int i = 0; i < listeFigure.size(); i++) {
-			List<Point> fig = listeFigure.get(i).getPoints();
-			for(int j = 0; j < fig.size()-1; j++) {
-				canvas.getGraphicsContext2D().strokeLine(fig.get(j).getX(), fig.get(j).getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
-			}
-		}
-	}
 
 }
