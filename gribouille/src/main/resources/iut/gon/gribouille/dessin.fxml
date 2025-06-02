@@ -3,7 +3,7 @@
 <?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.layout.Pane?>
 
-<Pane xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:id="layout" prefHeight="354" prefWidth="495" BorderPane.alignment="CENTER" fx:controller="iut.gon.gribouille.controleurs.DessinController">
+<Pane xmlns="http://javafx.com/javafx/21.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:id="layout" prefHeight="354" prefWidth="495"  fx:controller="iut.gon.gribouille.controleurs.DessinController">
          <children>
             <Canvas fx:id="canvas" height="349.0" layoutX="2.0" layoutY="2.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" width="493.0" />
          </children>

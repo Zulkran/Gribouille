@@ -17,7 +17,7 @@ public class Controller implements Initializable{
 	
 	public double prevX;
 	public double prevY;
-	public Dessin dessin;
+	public final Dessin dessin = new Dessin();
 	public final SimpleDoubleProperty precX = new SimpleDoubleProperty();
 	public final SimpleDoubleProperty precY = new SimpleDoubleProperty();
 	public final SimpleObjectProperty<Color> color = new SimpleObjectProperty<Color>(Color.BLACK);
@@ -37,43 +37,18 @@ public class Controller implements Initializable{
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		statutController.X.textProperty().bind(precX.asString("%.2f"));
-		statutController.Y.textProperty().bind(precY.asString("%.2f"));
 		
 		menusController.setControleur(this);
 		couleursController.setControleur(this);
 		statutController.setControleur(this);
 		dessinController.setControleur(this);
-	}
-	
-	
-	public void onMousePressed(MouseEvent evt) {
-        prevX = evt.getX();
-        prevY = evt.getY();
-        actualTrace = new Trace(1, "black", evt.getX(), evt.getY());
-        dessin.addFigure(actualTrace);
-        
-        //mise à jour coordonné même lors du pression sur la souris
-        precX.set(evt.getX());
-        precY.set(evt.getY());
-	}
-	
+		
+		
+		statutController.X.textProperty().bind(precX.asString("%.2f"));
+		statutController.Y.textProperty().bind(precY.asString("%.2f"));
+		statutController.epaisseur.textProperty().bind(epaisseur.asString());
+		statutController.couleur.textProperty().bind(color.asString());
 
-	public void onMouseDragged(MouseEvent evt) {
-		double x = evt.getX();
-        double y = evt.getY();
-        dessinController.canvas.getGraphicsContext2D().strokeLine(prevX, prevY, x, y);
-        actualTrace.addPoint(new Point(x, y));
-
-        prevX = x;
-        prevY = y;
-        
-        precX.set(evt.getX());
-        precY.set(evt.getY());
-	}
-	
-	public void setDessin(Dessin dessin) {
-		this.dessin = dessin;
 	}
 	
 	public void redessine() {

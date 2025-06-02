@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Point;
+import iut.gon.gribouille.modele.Trace;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
@@ -42,6 +43,31 @@ public class DessinController implements Initializable {
     public void setControleur(Controller controleur) {
         this.controller = controleur;
     }
+    
+	public void onMousePressed(MouseEvent evt) {
+		controller.prevX = evt.getX();
+        controller.prevY = evt.getY();
+        controller.actualTrace = new Trace(1, "black", evt.getX(), evt.getY());
+        controller.dessin.addFigure(controller.actualTrace);
+        
+        //mise à jour coordonné même lors du pression sur la souris
+        controller.precX.set(evt.getX());
+        controller.precY.set(evt.getY());
+	}
+	
+	
+	public void onMouseDragged(MouseEvent evt) {
+		double x = evt.getX();
+        double y = evt.getY();
+        canvas.getGraphicsContext2D().strokeLine(controller.prevX, controller.prevY, x, y);
+        controller.actualTrace.addPoint(new Point(x, y));
+
+        controller.prevX = x;
+        controller.prevY = y;
+        
+        controller.precX.set(evt.getX());
+        controller.precY.set(evt.getY());
+	}
     
 
 }

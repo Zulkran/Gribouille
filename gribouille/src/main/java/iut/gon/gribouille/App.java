@@ -29,8 +29,6 @@ public class App extends Application {
     	
         scene = new Scene(loadFXML("CadreGribouille"), 640, 480);
         
-        controller.setDessin(dessin);
-        
         stage.setTitle(dessin.getNomDuFichier());
         stage.setScene(scene);
         stage.show();
