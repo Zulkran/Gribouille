@@ -1,4 +1,4 @@
-package iut.gon.gribouille;
+package iut.gon.gribouille.controleurs;
 
 import java.net.URL;
 import java.util.List;
@@ -6,6 +6,8 @@ import java.util.ResourceBundle;
 
 import iut.gon.gribouille.modele.*;
 import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -15,58 +17,28 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class Controller implements Initializable{
 	
-	private double prevX;
-	private double prevY;
+	public double prevX;
+	public double prevY;
 	private Dessin dessin;
-	private final SimpleDoubleProperty coordX = new SimpleDoubleProperty();
-	private final SimpleDoubleProperty coordY = new SimpleDoubleProperty();
+	public final SimpleDoubleProperty precX = new SimpleDoubleProperty();
+	public final SimpleDoubleProperty precY = new SimpleDoubleProperty();
+	public final SimpleObjectProperty<Color> color = new SimpleObjectProperty<Color>(Color.BLACK);
+	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 
 
-    @FXML
-    private Label X;
-
-    @FXML
-    private Label Y;
-
-    @FXML
-    private Label couleur;
-
-    @FXML
-    private ColorPicker chooseColor;
-
-    @FXML
-    private Rectangle rouge;
-
-    @FXML
-    private Rectangle vert;
-
-    @FXML
-    private Rectangle bleu;
-
-    @FXML
-    private Rectangle cyan;
-
-    @FXML
-    private Rectangle violet;
-
-    @FXML
-    private Rectangle jaune;
-
-    @FXML
-    private Rectangle noir;
-
-    @FXML
-    private Rectangle blanc;
-
-    @FXML
-    private Pane layout;
-
-    @FXML
-    private Canvas canvas;
+	@FXML
+	public MenusController menusController;
+	@FXML
+	public CouleursController couleursController;
+	@FXML
+	public StatutController statutController;
+	@FXML
+	public DessinController dessinController;
 
     private Trace actualTrace;
 
@@ -81,12 +53,12 @@ public class Controller implements Initializable{
 			redessine();
 		});
 		
-		X.textProperty().bind(coordX.asString("%.2f"));
-		Y.textProperty().bind(coordY.asString("%.2f"));
+		X.textProperty().bind(precX.asString("%.2f"));
+		Y.textProperty().bind(precY.asString("%.2f"));
 		
 		layout.addEventHandler(MouseEvent.MOUSE_MOVED, event -> {
-			coordX.set(event.getX());
-			coordY.set(event.getY());
+			precX.set(event.getX());
+			precY.set(event.getY());
         });
 	}
 	
@@ -98,8 +70,8 @@ public class Controller implements Initializable{
         dessin.addFigure(actualTrace);
         
         //mise à jour coordonné même lors du pression sur la souris
-        coordX.set(evt.getX());
-		coordY.set(evt.getY());
+        precX.set(evt.getX());
+        precY.set(evt.getY());
 	}
 	
 
@@ -112,8 +84,8 @@ public class Controller implements Initializable{
         prevX = x;
         prevY = y;
         
-        coordX.set(evt.getX());
-		coordY.set(evt.getY());
+        precX.set(evt.getX());
+        precY.set(evt.getY());
 	}
 	
 	public void setDessin(Dessin dessin) {

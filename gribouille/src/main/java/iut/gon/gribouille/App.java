@@ -2,6 +2,7 @@ package iut.gon.gribouille;
 
 import java.io.IOException;
 
+import iut.gon.gribouille.controleurs.Controller;
 import iut.gon.gribouille.modele.*;
 import javafx.application.Application;
 import javafx.event.ActionEvent;

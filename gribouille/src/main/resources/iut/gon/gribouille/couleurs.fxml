@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" prefWidth="105.0" BorderPane.alignment="CENTER" fx:controller="iut.gon.gribouille.controleurs.CouleursController">
+         <children>
+            <ColorPicker fx:id="chooseColor">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </VBox.margin>
+            </ColorPicker>
+            <TilePane minHeight="-Infinity" minWidth="-Infinity" prefWidth="100.0">
+               <children>
+                  <Rectangle fx:id="rouge" arcHeight="5.0" arcWidth="5.0" fill="#ff1f1f" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0">
+                     <TilePane.margin>
+                        <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
+                     </TilePane.margin>
+                  </Rectangle>
+                  <Rectangle fx:id="vert" arcHeight="5.0" arcWidth="5.0" fill="#54ff1f" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0">
+                     <TilePane.margin>
+                        <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
+                     </TilePane.margin>
+                  </Rectangle>
+                  <Rectangle fx:id="bleu" arcHeight="5.0" arcWidth="5.0" fill="#1f25ff" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0">
+                     <TilePane.margin>
+                        <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
+                     </TilePane.margin>
+                  </Rectangle>
+                  <Rectangle fx:id="cyan" arcHeight="5.0" arcWidth="5.0" fill="#21ffff" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+                  <Rectangle fx:id="violet" arcHeight="5.0" arcWidth="5.0" fill="#ff21e4" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+                  <Rectangle fx:id="jaune" arcHeight="5.0" arcWidth="5.0" fill="#feff21" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+                  <Rectangle fx:id="noir" arcHeight="5.0" arcWidth="5.0" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+                  <Rectangle fx:id="blanc" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+               </children>
+            </TilePane>
+         </children>
+      </VBox>
