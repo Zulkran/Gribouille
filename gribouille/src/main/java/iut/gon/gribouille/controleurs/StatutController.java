@@ -6,12 +6,18 @@ import javafx.scene.control.Label;
 public class StatutController {
 	
 	@FXML
-    private Label X;
+	public Label X;
 
     @FXML
-    private Label Y;
+    public Label Y;
 
     @FXML
-    private Label couleur;
+    public Label couleur;
+    
+	private Controller controller;
+	
+    public void setControleur(Controller controleur) {
+        this.controller = controleur;
+    }
 
 }

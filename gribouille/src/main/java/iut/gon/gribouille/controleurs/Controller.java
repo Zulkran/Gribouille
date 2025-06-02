@@ -24,7 +24,7 @@ public class Controller implements Initializable{
 	
 	public double prevX;
 	public double prevY;
-	private Dessin dessin;
+	public Dessin dessin;
 	public final SimpleDoubleProperty precX = new SimpleDoubleProperty();
 	public final SimpleDoubleProperty precY = new SimpleDoubleProperty();
 	public final SimpleObjectProperty<Color> color = new SimpleObjectProperty<Color>(Color.BLACK);
@@ -40,26 +40,13 @@ public class Controller implements Initializable{
 	@FXML
 	public DessinController dessinController;
 
-    private Trace actualTrace;
+    public Trace actualTrace;
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		canvas.widthProperty().bind(layout.widthProperty());
-		canvas.heightProperty().bind(layout.heightProperty());
-		canvas.widthProperty().addListener((obs, oldVal, newVal) -> {
-			redessine();
-		});
-		canvas.heightProperty().addListener((obs, oldVal, newVal) -> {
-			redessine();
-		});
 		
-		X.textProperty().bind(precX.asString("%.2f"));
-		Y.textProperty().bind(precY.asString("%.2f"));
-		
-		layout.addEventHandler(MouseEvent.MOUSE_MOVED, event -> {
-			precX.set(event.getX());
-			precY.set(event.getY());
-        });
+		statutController.X.textProperty().bind(precX.asString("%.2f"));
+		statutController.Y.textProperty().bind(precY.asString("%.2f"));
 	}
 	
 	
@@ -78,7 +65,7 @@ public class Controller implements Initializable{
 	public void onMouseDragged(MouseEvent evt) {
 		double x = evt.getX();
         double y = evt.getY();
-        canvas.getGraphicsContext2D().strokeLine(prevX, prevY, x, y);
+        dessinController.canvas.getGraphicsContext2D().strokeLine(prevX, prevY, x, y);
         actualTrace.addPoint(new Point(x, y));
 
         prevX = x;
@@ -90,16 +77,5 @@ public class Controller implements Initializable{
 	
 	public void setDessin(Dessin dessin) {
 		this.dessin = dessin;
-	}
-	
-	public void redessine() {
-		canvas.getGraphicsContext2D().clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
-		List<Figure> listeFigure = dessin.getFigures();
-		for(int i = 0; i < listeFigure.size(); i++) {
-			List<Point> fig = listeFigure.get(i).getPoints();
-			for(int j = 0; j < fig.size()-1; j++) {
-				canvas.getGraphicsContext2D().strokeLine(fig.get(j).getX(), fig.get(j).getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
-			}
-		}
 	}
 }

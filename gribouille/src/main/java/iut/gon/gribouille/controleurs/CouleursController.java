@@ -7,30 +7,36 @@ import javafx.scene.shape.Rectangle;
 public class CouleursController {
 	
 	@FXML
-    private ColorPicker chooseColor;
+    public ColorPicker chooseColor;
 	
 	@FXML
-    private Rectangle rouge;
+	public Rectangle rouge;
 
     @FXML
-    private Rectangle vert;
+    public Rectangle vert;
 
     @FXML
-    private Rectangle bleu;
+    public Rectangle bleu;
 
     @FXML
-    private Rectangle cyan;
+    public Rectangle cyan;
 
     @FXML
-    private Rectangle violet;
+    public Rectangle violet;
 
     @FXML
-    private Rectangle jaune;
+    public Rectangle jaune;
 
     @FXML
-    private Rectangle noir;
+    public Rectangle noir;
 
     @FXML
-    private Rectangle blanc;
+    public Rectangle blanc;
+    
+	private Controller controller;
+	
+    public void setControleur(Controller controleur) {
+        this.controller = controleur;
+    }
 
 }
