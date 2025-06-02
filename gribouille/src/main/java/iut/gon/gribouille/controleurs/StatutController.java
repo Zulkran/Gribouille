@@ -21,6 +21,9 @@ public class StatutController implements Initializable {
     @FXML
     public Label epaisseur;
     
+    @FXML
+    public Label outil;
+    
 	private Controller controller;
 	
 	@Override

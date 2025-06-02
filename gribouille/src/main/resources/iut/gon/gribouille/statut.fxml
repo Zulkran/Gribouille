@@ -40,7 +40,7 @@
                   <Label fx:id="epaisseur" text="Label" />
                </children>
             </HBox>
-            <Label text="Outil" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <Label fx:id="outil" text="Outil" GridPane.columnIndex="3" GridPane.rowIndex="1" />
             <Label fx:id="couleur" text="Couleur" GridPane.columnIndex="4" GridPane.rowIndex="1" />
          </children>
          <BorderPane.margin>

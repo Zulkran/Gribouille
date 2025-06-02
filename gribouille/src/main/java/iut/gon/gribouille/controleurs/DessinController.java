@@ -45,28 +45,12 @@ public class DessinController implements Initializable {
     }
     
 	public void onMousePressed(MouseEvent evt) {
-		controller.prevX = evt.getX();
-        controller.prevY = evt.getY();
-        controller.actualTrace = new Trace(1, "black", evt.getX(), evt.getY());
-        controller.dessin.addFigure(controller.actualTrace);
-        
-        //mise à jour coordonné même lors du pression sur la souris
-        controller.precX.set(evt.getX());
-        controller.precY.set(evt.getY());
+		controller.outil.onMousePress(evt);
 	}
 	
 	
 	public void onMouseDragged(MouseEvent evt) {
-		double x = evt.getX();
-        double y = evt.getY();
-        canvas.getGraphicsContext2D().strokeLine(controller.prevX, controller.prevY, x, y);
-        controller.actualTrace.addPoint(new Point(x, y));
-
-        controller.prevX = x;
-        controller.prevY = y;
-        
-        controller.precX.set(evt.getX());
-        controller.precY.set(evt.getY());
+		controller.outil.onMouseDrag(evt);
 	}
     
 

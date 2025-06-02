@@ -22,6 +22,8 @@ public class Controller implements Initializable{
 	public final SimpleDoubleProperty precY = new SimpleDoubleProperty();
 	public final SimpleObjectProperty<Color> color = new SimpleObjectProperty<Color>(Color.BLACK);
 	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
+	
+	public Outil outil = new OutilCrayon(this);
 
 
 	@FXML
@@ -33,7 +35,7 @@ public class Controller implements Initializable{
 	@FXML
 	public DessinController dessinController;
 
-    public Trace actualTrace;
+    public Figure actualTrace;
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
@@ -48,17 +50,37 @@ public class Controller implements Initializable{
 		statutController.Y.textProperty().bind(precY.asString("%.2f"));
 		statutController.epaisseur.textProperty().bind(epaisseur.asString());
 		statutController.couleur.textProperty().bind(color.asString());
+		
+		statutController.outil.setText("Crayon");
 
 	}
 	
 	public void redessine() {
 		dessinController.canvas.getGraphicsContext2D().clearRect(0, 0, dessinController.canvas.getWidth(), dessinController.canvas.getHeight());
 		List<Figure> listeFigure = dessin.getFigures();
-		for(int i = 0; i < listeFigure.size(); i++) {
-			List<Point> fig = listeFigure.get(i).getPoints();
-			for(int j = 0; j < fig.size()-1; j++) {
-				dessinController.canvas.getGraphicsContext2D().strokeLine(fig.get(j).getX(), fig.get(j).getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
+		for(Figure figure : listeFigure) {
+			if(figure instanceof Trace) {
+				List<Point> fig = figure.getPoints();
+				for(int j = 0; j < fig.size()-1; j++) {
+					dessinController.canvas.getGraphicsContext2D().strokeLine(fig.get(j).getX(), fig.get(j).getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
+				}
+			}
+			else if(figure instanceof Etoile) {
+				List<Point> fig = figure.getPoints();
+				for(int j = 0; j < fig.size()-1; j++) {
+					dessinController.canvas.getGraphicsContext2D().strokeLine(((Etoile) figure).getCentre().getX(), ((Etoile) figure).getCentre().getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
+				}
 			}
 		}
+	}
+	
+	public void onCrayon() {
+		outil = new OutilCrayon(this);
+		statutController.outil.setText("Crayon");
+	}
+	
+	public void onEtoile() {
+		outil = new OutilEtoile(this);
+		statutController.outil.setText("Etoile");
 	}
 }
