@@ -40,6 +40,10 @@ public class DessinController implements Initializable {
         });
 	}
 	
+	public void trace(double x, double y) {
+		canvas.getGraphicsContext2D().strokeLine(controller.prevX, controller.prevY, x, y);
+	}
+	
     public void setControleur(Controller controleur) {
         this.controller = controleur;
     }
@@ -53,5 +57,8 @@ public class DessinController implements Initializable {
 		controller.outil.onMouseDrag(evt);
 	}
     
+	public void setEpaisseur() {
+		canvas.getGraphicsContext2D().setLineWidth(controller.epaisseur.get());
+	}
 
 }

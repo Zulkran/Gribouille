@@ -26,7 +26,7 @@ public class OutilCrayon extends Outil {
 	public void onMouseDrag(MouseEvent evt) {
 		double x = evt.getX();
         double y = evt.getY();
-        controller.dessinController.canvas.getGraphicsContext2D().strokeLine(controller.prevX, controller.prevY, x, y);
+        controller.dessinController.trace(x, y);
         controller.actualTrace.addPoint(new Point(x, y));
 
         controller.prevX = x;

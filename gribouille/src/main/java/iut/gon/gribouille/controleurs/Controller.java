@@ -58,20 +58,24 @@ public class Controller implements Initializable{
 	public void redessine() {
 		dessinController.canvas.getGraphicsContext2D().clearRect(0, 0, dessinController.canvas.getWidth(), dessinController.canvas.getHeight());
 		List<Figure> listeFigure = dessin.getFigures();
+		int localEpaisseur = epaisseur.get();
 		for(Figure figure : listeFigure) {
 			if(figure instanceof Trace) {
 				List<Point> fig = figure.getPoints();
 				for(int j = 0; j < fig.size()-1; j++) {
+					this.setEpaisseur(figure.getEpaisseur());
 					dessinController.canvas.getGraphicsContext2D().strokeLine(fig.get(j).getX(), fig.get(j).getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
 				}
 			}
 			else if(figure instanceof Etoile) {
 				List<Point> fig = figure.getPoints();
 				for(int j = 0; j < fig.size()-1; j++) {
+					this.setEpaisseur(figure.getEpaisseur());
 					dessinController.canvas.getGraphicsContext2D().strokeLine(((Etoile) figure).getCentre().getX(), ((Etoile) figure).getCentre().getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
 				}
 			}
 		}
+		this.setEpaisseur(localEpaisseur);
 	}
 	
 	public void onCrayon() {
@@ -86,5 +90,6 @@ public class Controller implements Initializable{
 	
 	public void setEpaisseur(int e) {
 		this.epaisseur.set(e);
+		dessinController.setEpaisseur();
 	}
 }

@@ -38,9 +38,9 @@ public class MenusController implements Initializable{
 		});
 		
 		epaisseur.selectedToggleProperty().addListener((observableValue, oldValue, newValue) -> {
-            ;
+			controller.setEpaisseur(Integer.parseInt(((RadioMenuItem) newValue).getText()));
 		});
-		
+			
 	}
 	
     public void setControleur(Controller controleur) {
