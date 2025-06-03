@@ -15,7 +15,7 @@ public class OutilEtoile extends Outil {
 	public void onMousePress(MouseEvent evt) {
 		controller.prevX = evt.getX();
         controller.prevY = evt.getY();
-        controller.actualTrace = new Etoile(1, "black", evt.getX(), evt.getY());
+        controller.actualTrace = new Etoile(controller.epaisseur.get(), "black", evt.getX(), evt.getY());
         controller.dessin.addFigure(controller.actualTrace);
         
         controller.precX.set(evt.getX());

@@ -83,4 +83,8 @@ public class Controller implements Initializable{
 		outil = new OutilEtoile(this);
 		statutController.outil.setText("Etoile");
 	}
+	
+	public void setEpaisseur(int e) {
+		this.epaisseur.set(e);
+	}
 }

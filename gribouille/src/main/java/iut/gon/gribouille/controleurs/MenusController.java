@@ -22,6 +22,9 @@ public class MenusController implements Initializable{
 	@FXML
 	public ToggleGroup outils;
 	
+	@FXML
+	public ToggleGroup epaisseur;
+	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		outils.selectedToggleProperty().addListener((observableValue, oldValue, newValue) -> {
@@ -33,6 +36,11 @@ public class MenusController implements Initializable{
             }
             
 		});
+		
+		epaisseur.selectedToggleProperty().addListener((observableValue, oldValue, newValue) -> {
+            ;
+		});
+		
 	}
 	
     public void setControleur(Controller controleur) {
