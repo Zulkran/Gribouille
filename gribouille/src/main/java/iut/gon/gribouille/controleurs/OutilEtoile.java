@@ -15,7 +15,7 @@ public class OutilEtoile extends Outil {
 	public void onMousePress(MouseEvent evt) {
 		controller.prevX = evt.getX();
         controller.prevY = evt.getY();
-        controller.actualTrace = new Etoile(controller.epaisseur.get(), "black", evt.getX(), evt.getY());
+        controller.actualTrace = new Etoile(controller.epaisseur.get(), controller.color.get().toString(), evt.getX(), evt.getY());
         controller.dessin.addFigure(controller.actualTrace);
         
         controller.precX.set(evt.getX());
@@ -30,6 +30,12 @@ public class OutilEtoile extends Outil {
         controller.dessinController.trace(x, y);
         controller.actualTrace.addPoint(new Point(x, y));
         
+	}
+
+	@Override
+	public void initTool(double d, double e) {
+		controller.actualTrace = new Etoile(controller.epaisseur.get(), controller.color.get().toString(), d, e);
+        controller.dessin.addFigure(controller.actualTrace);
 	}
 
 }

@@ -60,11 +60,13 @@ public class Controller implements Initializable{
 		dessinController.canvas.getGraphicsContext2D().clearRect(0, 0, dessinController.canvas.getWidth(), dessinController.canvas.getHeight());
 		List<Figure> listeFigure = dessin.getFigures();
 		int localEpaisseur = epaisseur.get();
+		Color localColor = color.get();
 		for(Figure figure : listeFigure) {
 			if(figure instanceof Trace) {
 				List<Point> fig = figure.getPoints();
 				for(int j = 0; j < fig.size()-1; j++) {
 					this.setEpaisseur(figure.getEpaisseur());
+					this.setCouleur(Color.web(figure.getCouleur().toString()));
 					dessinController.canvas.getGraphicsContext2D().strokeLine(fig.get(j).getX(), fig.get(j).getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
 				}
 			}
@@ -72,11 +74,13 @@ public class Controller implements Initializable{
 				List<Point> fig = figure.getPoints();
 				for(int j = 0; j < fig.size()-1; j++) {
 					this.setEpaisseur(figure.getEpaisseur());
+					this.setCouleur(Color.web(figure.getCouleur().toString()));
 					dessinController.canvas.getGraphicsContext2D().strokeLine(((Etoile) figure).getCentre().getX(), ((Etoile) figure).getCentre().getY(), fig.get(j+1).getX(), fig.get(j+1).getY());
 				}
 			}
 		}
 		this.setEpaisseur(localEpaisseur);
+		this.setCouleur(localColor);
 	}
 	
 	public void onCrayon() {
@@ -99,7 +103,115 @@ public class Controller implements Initializable{
 		dessinController.setCouleur(couleur);
 	}
 	
-	public void onKeyPressed(String keyPressed) {
-		
+	public void newTool() {
+		if(actualTrace != null) {
+			outil.initTool(precX.get(), precY.get());
+		}
 	}
+	
+	public void onKeyPressed(String keyPressed) {
+		System.out.println(keyPressed);
+		switch(keyPressed) {
+			// Crayon ou étoile
+			case "e":
+				this.onEtoile();
+				newTool();
+				break;
+			case "c":
+				this.onCrayon();
+				newTool();
+				break;
+				
+			// Couleur
+			case "&":
+				this.setCouleur(Color.RED);
+				actualTrace = actualTrace.changeCouleur(color.get().toString());
+                dessin.addFigure(actualTrace);
+				break;
+			case "é":
+				this.setCouleur(Color.GREEN);
+				actualTrace = actualTrace.changeCouleur(color.get().toString());
+                dessin.addFigure(actualTrace);
+				break;
+			case "\"":
+				this.setCouleur(Color.BLUE);
+				actualTrace = actualTrace.changeCouleur(color.get().toString());
+                dessin.addFigure(actualTrace);
+				break;
+			case "'":
+				this.setCouleur(Color.CYAN);
+				actualTrace = actualTrace.changeCouleur(color.get().toString());
+                dessin.addFigure(actualTrace);
+				break;
+			case "(":
+				this.setCouleur(Color.MAGENTA);
+				actualTrace = actualTrace.changeCouleur(color.get().toString());
+                dessin.addFigure(actualTrace);
+				break;
+			case "-":
+				this.setCouleur(Color.YELLOW);
+				actualTrace = actualTrace.changeCouleur(color.get().toString());
+                dessin.addFigure(actualTrace);
+				break;
+			case "è":
+				this.setCouleur(Color.BLACK);
+				actualTrace = actualTrace.changeCouleur(color.get().toString());
+                dessin.addFigure(actualTrace);
+				break;
+			case "_":
+				this.setCouleur(Color.WHITE);
+				actualTrace = actualTrace.changeCouleur(color.get().toString());
+                dessin.addFigure(actualTrace);
+				break;
+				
+			// Épaisseur
+			case "1":
+				this.setEpaisseur(1);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+			case "2":
+				this.setEpaisseur(2);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+			case "3":
+				this.setEpaisseur(3);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+			case "4":
+				this.setEpaisseur(4);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+			case "5":
+				this.setEpaisseur(5);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+			case "6":
+				this.setEpaisseur(6);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+			case "7":
+				this.setEpaisseur(7);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+			case "8":
+				this.setEpaisseur(8);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+			case "9":
+				this.setEpaisseur(9);
+				actualTrace = actualTrace.changeEpaisseur(epaisseur.get());
+                dessin.addFigure(actualTrace);
+				break;
+		}
+	}
+	
+	//public void change
 }
