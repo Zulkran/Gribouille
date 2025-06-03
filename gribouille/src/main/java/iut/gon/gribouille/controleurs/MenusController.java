@@ -1,0 +1,45 @@
+package iut.gon.gribouille.controleurs;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+
+import javafx.application.Platform;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.RadioMenuItem;
+import javafx.scene.control.ToggleGroup;
+
+public class MenusController implements Initializable{
+	
+	private Controller controller;
+	
+	@FXML
+	public RadioMenuItem crayon;
+	
+	@FXML
+	public RadioMenuItem etoile;
+	
+	@FXML
+	public ToggleGroup outils;
+	
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		outils.selectedToggleProperty().addListener((observableValue, oldValue, newValue) -> {
+            if (newValue == etoile) {
+            	controller.onEtoile();
+            }
+            else {
+            	controller.onCrayon();
+            }
+            
+		});
+	}
+	
+    public void setControleur(Controller controleur) {
+        this.controller = controleur;
+    }
+    
+    public void onQuitte() {
+    	Platform.exit();
+    }
+}

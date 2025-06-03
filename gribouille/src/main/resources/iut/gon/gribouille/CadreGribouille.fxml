@@ -1,182 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.canvas.Canvas?>
-<?import javafx.scene.control.ColorPicker?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.RadioMenuItem?>
-<?import javafx.scene.control.SeparatorMenuItem?>
-<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.TilePane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Rectangle?>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.Controller">
-=======
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
->>>>>>> gribouille_tp2
-=======
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.Controller">
->>>>>>> gribouille_tp3
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.Controller">
    <top>
-      <MenuBar BorderPane.alignment="CENTER">
-        <menus>
-          <Menu mnemonicParsing="false" text="Dessin">
-            <items>
-              <MenuItem mnemonicParsing="false" text="Charger" />
-                  <MenuItem mnemonicParsing="false" text="Sauvegarder" />
-                  <MenuItem mnemonicParsing="false" text="Exporter" />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" text="Quitter" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Outils">
-            <items>
-                  <Menu mnemonicParsing="false" text="Épaisseur">
-                     <items>
-                        <RadioMenuItem mnemonicParsing="false" selected="true" text="1">
-                           <toggleGroup>
-                              <ToggleGroup fx:id="epaisseur" />
-                           </toggleGroup>
-                        </RadioMenuItem>
-                        <RadioMenuItem mnemonicParsing="false" text="2" toggleGroup="$epaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="3" toggleGroup="$epaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="4" toggleGroup="$epaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="5" toggleGroup="$epaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="6" toggleGroup="$epaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="7" toggleGroup="$epaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="8" toggleGroup="$epaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="9" toggleGroup="$epaisseur" />
-                     </items>
-                  </Menu>
-                  <RadioMenuItem mnemonicParsing="false" text="Crayon">
-                     <toggleGroup>
-                        <ToggleGroup fx:id="outls" />
-                     </toggleGroup>
-                  </RadioMenuItem>
-                  <RadioMenuItem mnemonicParsing="false" text="Étoile" toggleGroup="$outls" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Aide">
-            <items>
-              <MenuItem mnemonicParsing="false" text="À propos" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
+      <fx:include source="menus.fxml" fx:id="menus"/>
    </top>
    <bottom>
-      <GridPane prefHeight="21.0" prefWidth="587.0" BorderPane.alignment="CENTER">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints />
-            <RowConstraints maxHeight="22.0" minHeight="0.0" prefHeight="22.0" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="22.0" minHeight="0.0" prefHeight="22.0" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <children>
-            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="1">
-               <children>
-                  <Label text="X : " />
-                  <Label fx:id="X" text="Label" />
-               </children>
-            </HBox>
-            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-               <children>
-                  <Label text="Y : " />
-                  <Label fx:id="Y" text="Label" />
-               </children>
-            </HBox>
-            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
-               <children>
-                  <Label text="Épaisseur : " />
-                  <Label fx:id="epaisseur" text="Label" />
-               </children>
-            </HBox>
-            <Label text="Outil" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-<<<<<<< HEAD
-<<<<<<< HEAD
-            <Label fx:id="couleur" text="Couleur" GridPane.columnIndex="4" GridPane.rowIndex="1" />
-=======
-            <Label text="Couleur" GridPane.columnIndex="4" GridPane.rowIndex="1" />
->>>>>>> gribouille_tp2
-=======
-            <Label fx:id="couleur" text="Couleur" GridPane.columnIndex="4" GridPane.rowIndex="1" />
->>>>>>> gribouille_tp3
-         </children>
-         <BorderPane.margin>
-            <Insets left="10.0" />
-         </BorderPane.margin>
-      </GridPane>
+      <fx:include source="statut.fxml" fx:id="statut"/>
    </bottom>
    <right>
-      <VBox prefWidth="105.0" BorderPane.alignment="CENTER">
-         <children>
-            <ColorPicker fx:id="chooseColor">
-               <VBox.margin>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </VBox.margin>
-            </ColorPicker>
-            <TilePane minHeight="-Infinity" minWidth="-Infinity" prefWidth="100.0">
-               <children>
-                  <Rectangle fx:id="rouge" arcHeight="5.0" arcWidth="5.0" fill="#ff1f1f" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0">
-                     <TilePane.margin>
-                        <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
-                     </TilePane.margin>
-                  </Rectangle>
-                  <Rectangle fx:id="vert" arcHeight="5.0" arcWidth="5.0" fill="#54ff1f" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0">
-                     <TilePane.margin>
-                        <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
-                     </TilePane.margin>
-                  </Rectangle>
-                  <Rectangle fx:id="bleu" arcHeight="5.0" arcWidth="5.0" fill="#1f25ff" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0">
-                     <TilePane.margin>
-                        <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
-                     </TilePane.margin>
-                  </Rectangle>
-                  <Rectangle fx:id="cyan" arcHeight="5.0" arcWidth="5.0" fill="#21ffff" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-                  <Rectangle fx:id="violet" arcHeight="5.0" arcWidth="5.0" fill="#ff21e4" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-                  <Rectangle fx:id="jaune" arcHeight="5.0" arcWidth="5.0" fill="#feff21" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-                  <Rectangle fx:id="noir" arcHeight="5.0" arcWidth="5.0" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-                  <Rectangle fx:id="blanc" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-               </children>
-            </TilePane>
-         </children>
-      </VBox>
+      <fx:include source="couleurs.fxml" fx:id="couleurs"/>
    </right>
    <center>
-<<<<<<< HEAD
-<<<<<<< HEAD
-      <Pane fx:id="layout" prefHeight="354" prefWidth="495" BorderPane.alignment="CENTER">
-         <children>
-            <Canvas fx:id="canvas" height="349.0" layoutX="2.0" layoutY="2.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" width="493.0" />
-=======
-      <Pane BorderPane.alignment="CENTER">
-         <children>
-            <Canvas height="350.0" layoutX="2.0" layoutY="2.0" width="492.0" />
->>>>>>> gribouille_tp2
-=======
-      <Pane fx:id="layout" prefHeight="354" prefWidth="495" BorderPane.alignment="CENTER">
-         <children>
-            <Canvas fx:id="canvas" height="349.0" layoutX="2.0" layoutY="2.0" onMouseDragged="#onMouseDragged" onMousePressed="#onMousePressed" width="493.0" />
->>>>>>> gribouille_tp3
-         </children>
-      </Pane>
+      <fx:include source="dessin.fxml" fx:id="dessin"/>
    </center>
 </BorderPane>
