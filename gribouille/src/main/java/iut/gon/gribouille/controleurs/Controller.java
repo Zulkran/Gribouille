@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 
 public class Controller implements Initializable{
 	
@@ -91,5 +92,14 @@ public class Controller implements Initializable{
 	public void setEpaisseur(int e) {
 		this.epaisseur.set(e);
 		dessinController.setEpaisseur();
+	}
+	
+	public void setCouleur(Color couleur) {
+		this.color.set(couleur);
+		dessinController.setCouleur(couleur);
+	}
+	
+	public void onKeyPressed(String keyPressed) {
+		
 	}
 }
