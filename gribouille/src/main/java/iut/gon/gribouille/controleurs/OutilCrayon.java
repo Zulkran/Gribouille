@@ -14,7 +14,7 @@ public class OutilCrayon extends Outil {
 	public void onMousePress(MouseEvent evt) {
 		controller.prevX = evt.getX();
         controller.prevY = evt.getY();
-        controller.actualTrace = new Trace(1, "black", evt.getX(), evt.getY());
+        controller.actualTrace = new Trace(controller.epaisseur.get(), controller.color.get().toString(), evt.getX(), evt.getY());
         controller.dessin.addFigure(controller.actualTrace);
         
         controller.precX.set(evt.getX());
@@ -26,7 +26,7 @@ public class OutilCrayon extends Outil {
 	public void onMouseDrag(MouseEvent evt) {
 		double x = evt.getX();
         double y = evt.getY();
-        controller.dessinController.canvas.getGraphicsContext2D().strokeLine(controller.prevX, controller.prevY, x, y);
+        controller.dessinController.trace(x, y);
         controller.actualTrace.addPoint(new Point(x, y));
 
         controller.prevX = x;
@@ -35,6 +35,12 @@ public class OutilCrayon extends Outil {
         controller.precX.set(evt.getX());
         controller.precY.set(evt.getY());	
         
+	}
+
+	@Override
+	public void initTool(double d, double e) {
+		controller.actualTrace = new Trace(controller.epaisseur.get(), controller.color.get().toString(), d, e);
+        controller.dessin.addFigure(controller.actualTrace);
 	}
 
 }

@@ -14,4 +14,6 @@ public abstract class Outil {
 	
 	public abstract void onMouseDrag(MouseEvent evt);
 
+	public abstract void initTool(double d, double e);
+
 }
