@@ -20,7 +20,6 @@ public class OutilCrayon extends Outil {
         controller.precX.set(evt.getX());
         controller.precY.set(evt.getY());
         
-        controller.redessine();
 	}
 
 	@Override
@@ -36,7 +35,6 @@ public class OutilCrayon extends Outil {
         controller.precX.set(evt.getX());
         controller.precY.set(evt.getY());	
         
-        controller.redessine();
 	}
 
 }

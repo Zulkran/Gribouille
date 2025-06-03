@@ -21,7 +21,6 @@ public class OutilEtoile extends Outil {
         controller.precX.set(evt.getX());
         controller.precY.set(evt.getY());	
         
-        controller.redessine();
 	}
 
 	@Override
@@ -30,14 +29,7 @@ public class OutilEtoile extends Outil {
         double y = evt.getY();
         controller.dessinController.canvas.getGraphicsContext2D().strokeLine(controller.prevX, controller.prevY, x, y);
         controller.actualTrace.addPoint(new Point(x, y));
-
-        controller.prevX = x;
-        controller.prevY = y;
         
-        controller.precX.set(evt.getX());
-        controller.precY.set(evt.getY());	
-        
-        controller.redessine();
 	}
 
 }
