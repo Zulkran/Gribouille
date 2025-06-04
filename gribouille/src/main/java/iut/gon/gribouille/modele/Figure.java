@@ -3,6 +3,7 @@ package iut.gon.gribouille.modele;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -89,6 +90,7 @@ public abstract class Figure {
    */
   public static Figure charge(String line) {
     Scanner scan = new Scanner(line);
+    scan.useLocale(Locale.US);
     switch (scan.next()) {
       case "T" : return new Trace(scan);
       case "E" : return new Etoile(scan);

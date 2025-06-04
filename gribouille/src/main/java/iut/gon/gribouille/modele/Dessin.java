@@ -15,6 +15,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -134,6 +135,7 @@ public class Dessin {
       figures.clear();
       try {
         Scanner scanner = new Scanner(nouveauFichier);
+        scanner.useLocale(Locale.US);
         while (scanner.hasNextLine()) {
           String ligne = scanner.nextLine();
           if (! ligne.isBlank())
