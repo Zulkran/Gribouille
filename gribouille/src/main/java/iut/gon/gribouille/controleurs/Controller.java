@@ -4,6 +4,8 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import javax.swing.JFileChooser;
+
 import iut.gon.gribouille.modele.*;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -13,6 +15,9 @@ import javafx.fxml.Initializable;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
+import javafx.stage.Window;
 
 public class Controller implements Initializable{
 	
@@ -211,6 +216,12 @@ public class Controller implements Initializable{
                 dessin.addFigure(actualTrace);
 				break;
 		}
+	}
+	
+	public void sauvegarde() {
+		FileChooser fileChooser = new FileChooser();
+		Window parent = 
+		fileChooser.showSaveDialog(fileChooser);
 	}
 	
 	//public void change

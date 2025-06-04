@@ -4,7 +4,9 @@ import javafx.beans.binding.BooleanExpression;
 import javafx.beans.binding.StringExpression;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.WritableObjectValue;
 import javafx.collections.FXCollections;
 
 import java.io.File;
@@ -31,7 +33,7 @@ public class Dessin {
    */
   private List<Figure> figures;
   
-  public ObjectProperty<File> fichier;
+  public SimpleObjectProperty<File> fichier = new SimpleObjectProperty();
 
   /**
    Crée un dessin vide sans nom
