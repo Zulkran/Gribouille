@@ -11,7 +11,9 @@
         <menus>
           <Menu mnemonicParsing="false" text="Dessin">
             <items>
-              <MenuItem onAction="#charge" mnemonicParsing="false" text="Charger" />
+                  <MenuItem onAction="#clearDrawing" mnemonicParsing="false" text="Effacer" />
+                  <SeparatorMenuItem mnemonicParsing="false" />
+                  <MenuItem onAction="#charge" mnemonicParsing="false" text="Charger" />
                   <MenuItem onAction="#sauvegarde" mnemonicParsing="false" text="Sauvegarder" />
                   <MenuItem mnemonicParsing="false" text="Exporter" />
                   <SeparatorMenuItem mnemonicParsing="false" />

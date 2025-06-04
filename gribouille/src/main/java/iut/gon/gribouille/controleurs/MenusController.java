@@ -55,6 +55,15 @@ public class MenusController implements Initializable{
     	controller.charge();
     }
     
+    public void export() {
+    	controller.export();
+    }
+    
+    public void clearDrawing() {
+    	controller.dessinController.canvas.getGraphicsContext2D().clearRect(0, 0, controller.dessinController.canvas.getWidth(), controller.dessinController.canvas.getHeight());
+    	controller.dessin.setEstModifie(false);
+    }
+    
     public void onQuitte() {
     	controller.onQuitte();
     }

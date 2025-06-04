@@ -8,6 +8,8 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.WritableObjectValue;
 import javafx.collections.FXCollections;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.image.WritableImage;
 
 import java.io.File;
 import java.io.FileNotFoundException;

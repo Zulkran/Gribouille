@@ -1,10 +1,12 @@
 package iut.gon.gribouille.controleurs;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import javax.imageio.ImageIO;
 import javax.swing.JFileChooser;
 
 import iut.gon.gribouille.Dialogues;
@@ -15,6 +17,9 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.control.Alert;
+import javafx.scene.image.WritableImage;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
@@ -252,6 +257,26 @@ public class Controller implements Initializable{
 			dessin.setNomDuFichier(selectedFile.getName());
 		}
 		redessine();
+	}
+	
+	public void export() {
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.setTitle("Export Resource File");
+		fileChooser.getExtensionFilters().addAll(
+		         new ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif"));
+		File selectedFile = fileChooser.showSaveDialog(null);
+		if (selectedFile != null) {
+			WritableImage image = dessinController.canvas.snapshot(new SnapshotParameters(), null);
+			try {
+                ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", file);
+            } catch (IOException e) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Erreur d'exportation");
+                alert.setHeaderText("Impossible d'exporter l'image");
+                alert.setContentText(e.getMessage());
+                alert.showAndWait();
+            }
+		}
 	}
 	
 	public void titleModifier() {
