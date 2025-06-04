@@ -15,7 +15,7 @@
                   <SeparatorMenuItem mnemonicParsing="false" />
                   <MenuItem onAction="#charge" mnemonicParsing="false" text="Charger" />
                   <MenuItem onAction="#sauvegarde" mnemonicParsing="false" text="Sauvegarder" />
-                  <MenuItem mnemonicParsing="false" text="Exporter" />
+                  <MenuItem onAction="#export" mnemonicParsing="false" text="Exporter" />
                   <SeparatorMenuItem mnemonicParsing="false" />
                   <MenuItem onAction="#onQuitte" mnemonicParsing="false" text="Quitter" />
             </items>

@@ -15,6 +15,7 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.embed.swing.SwingFXUtils;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.SnapshotParameters;
@@ -268,7 +269,7 @@ public class Controller implements Initializable{
 		if (selectedFile != null) {
 			WritableImage image = dessinController.canvas.snapshot(new SnapshotParameters(), null);
 			try {
-                ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", file);
+                ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", selectedFile);
             } catch (IOException e) {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Erreur d'exportation");
