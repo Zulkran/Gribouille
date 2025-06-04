@@ -126,7 +126,9 @@ public class Controller implements Initializable{
 	}
 	
 	public void onKeyPressed(String keyPressed) {
-		System.out.println(keyPressed);
+		if(actualTrace == null) {
+			actualTrace = new Trace(epaisseur.get(), color.get().toString(), 0, 0);
+		}
 		switch(keyPressed) {
 			// Crayon ou étoile
 			case "e":
