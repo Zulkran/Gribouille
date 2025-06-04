@@ -51,6 +51,10 @@ public class MenusController implements Initializable{
     	controller.sauvegarde();
     }
     
+    public void charge() {
+    	controller.charge();
+    }
+    
     public void onQuitte() {
     	Platform.exit();
     }

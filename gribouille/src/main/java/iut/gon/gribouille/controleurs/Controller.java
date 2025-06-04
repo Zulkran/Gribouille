@@ -1,5 +1,6 @@
 package iut.gon.gribouille.controleurs;
 
+import java.io.File;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -7,6 +8,7 @@ import java.util.ResourceBundle;
 import javax.swing.JFileChooser;
 
 import iut.gon.gribouille.modele.*;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -17,6 +19,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 
 public class Controller implements Initializable{
@@ -30,6 +33,8 @@ public class Controller implements Initializable{
 	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 	
 	public Outil outil = new OutilCrayon(this);
+	
+	public Stage stage;
 
 
 	@FXML
@@ -59,6 +64,11 @@ public class Controller implements Initializable{
 		
 		statutController.outil.setText("Crayon");
 
+	}
+	
+	public void setStage(Stage stage) {
+		this.stage = stage;
+		titleModifier();
 	}
 	
 	public void redessine() {
@@ -220,8 +230,31 @@ public class Controller implements Initializable{
 	
 	public void sauvegarde() {
 		FileChooser fileChooser = new FileChooser();
-		Window parent = 
-		fileChooser.showSaveDialog(fileChooser);
+		fileChooser.setTitle("Save Resource File");
+		File selectedFile = fileChooser.showSaveDialog(null);
+		if (selectedFile != null) {
+			dessin.sauveSous(selectedFile.getAbsolutePath());
+			dessin.setNomDuFichier(selectedFile.getName());
+		}
+	}
+	
+	public void charge() {
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.setTitle("Open Resource File");
+		File selectedFile = fileChooser.showOpenDialog(null);
+		if (selectedFile != null) {
+			dessin.charge(selectedFile.getAbsolutePath());
+			dessin.setNomDuFichier(selectedFile.getName());
+		}
+		redessine();
+	}
+	
+	public void titleModifier() {
+		stage.titleProperty().bind(Bindings.when(
+				dessin.estModifieProperty()).then(
+						Bindings.concat('*',dessin.nomDuFichierProperty()))
+				.otherwise(
+						dessin.nomDuFichierProperty()));
 	}
 	
 	//public void change
