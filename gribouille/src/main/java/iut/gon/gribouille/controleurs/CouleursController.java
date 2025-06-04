@@ -68,5 +68,9 @@ public class CouleursController implements Initializable {
     public void setControleur(Controller controleur) {
         this.controller = controleur;
     }
+    
+    public void changeColorWithPicker() {
+    	controller.setCouleur(chooseColor.getValue());
+    }
 
 }

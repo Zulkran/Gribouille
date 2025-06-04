@@ -1,18 +1,33 @@
 package iut.gon.gribouille.controleurs;
 
+import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
+import javax.imageio.ImageIO;
+import javax.swing.JFileChooser;
+
+import iut.gon.gribouille.Dialogues;
 import iut.gon.gribouille.modele.*;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.embed.swing.SwingFXUtils;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.control.Alert;
+import javafx.scene.image.WritableImage;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
+import javafx.stage.Stage;
+import javafx.stage.Window;
 
 public class Controller implements Initializable{
 	
@@ -25,6 +40,8 @@ public class Controller implements Initializable{
 	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 	
 	public Outil outil = new OutilCrayon(this);
+	
+	public Stage stage;
 
 
 	@FXML
@@ -54,6 +71,11 @@ public class Controller implements Initializable{
 		
 		statutController.outil.setText("Crayon");
 
+	}
+	
+	public void setStage(Stage stage) {
+		this.stage = stage;
+		titleModifier();
 	}
 	
 	public void redessine() {
@@ -110,7 +132,9 @@ public class Controller implements Initializable{
 	}
 	
 	public void onKeyPressed(String keyPressed) {
-		System.out.println(keyPressed);
+		if(actualTrace == null) {
+			actualTrace = new Trace(epaisseur.get(), color.get().toString(), 0, 0);
+		}
 		switch(keyPressed) {
 			// Crayon ou étoile
 			case "e":
@@ -211,6 +235,61 @@ public class Controller implements Initializable{
                 dessin.addFigure(actualTrace);
 				break;
 		}
+	}
+	
+	public boolean sauvegarde() {
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.setTitle("Save Resource File");
+		File selectedFile = fileChooser.showSaveDialog(null);
+		if (selectedFile != null) {
+			dessin.sauveSous(selectedFile.getAbsolutePath());
+			dessin.setNomDuFichier(selectedFile.getName());
+			return true;
+		}
+		return false;
+	}
+	
+	public void charge() {
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.setTitle("Open Resource File");
+		File selectedFile = fileChooser.showOpenDialog(null);
+		if (selectedFile != null) {
+			dessin.charge(selectedFile.getAbsolutePath());
+			dessin.setNomDuFichier(selectedFile.getName());
+		}
+		redessine();
+	}
+	
+	public void export() {
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.setTitle("Export Resource File");
+		fileChooser.getExtensionFilters().addAll(
+		         new ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif"));
+		File selectedFile = fileChooser.showSaveDialog(null);
+		if (selectedFile != null) {
+			WritableImage image = dessinController.canvas.snapshot(new SnapshotParameters(), null);
+			try {
+                ImageIO.write(SwingFXUtils.fromFXImage(image, null), "png", selectedFile);
+            } catch (IOException e) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Erreur d'exportation");
+                alert.setHeaderText("Impossible d'exporter l'image");
+                alert.setContentText(e.getMessage());
+                alert.showAndWait();
+            }
+		}
+	}
+	
+	public void titleModifier() {
+		stage.titleProperty().bind(Bindings.when(
+				dessin.estModifieProperty()).then(
+						Bindings.concat('*',dessin.nomDuFichierProperty()))
+				.otherwise(
+						dessin.nomDuFichierProperty()));
+	}
+	
+	public void onQuitte() {
+		Dialogues.quitterSauvegarde(this);
 	}
 	
 	//public void change

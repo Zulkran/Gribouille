@@ -47,7 +47,24 @@ public class MenusController implements Initializable{
         this.controller = controleur;
     }
     
+    public void sauvegarde() {
+    	controller.sauvegarde();
+    }
+    
+    public void charge() {
+    	controller.charge();
+    }
+    
+    public void export() {
+    	controller.export();
+    }
+    
+    public void clearDrawing() {
+    	controller.dessinController.canvas.getGraphicsContext2D().clearRect(0, 0, controller.dessinController.canvas.getWidth(), controller.dessinController.canvas.getHeight());
+    	controller.dessin.setEstModifie(false);
+    }
+    
     public void onQuitte() {
-    	Platform.exit();
+    	controller.onQuitte();
     }
 }

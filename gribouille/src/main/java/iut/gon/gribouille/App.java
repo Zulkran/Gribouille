@@ -30,11 +30,11 @@ public class App extends Application {
     	
         scene = new Scene(loadFXML("CadreGribouille"), 640, 480);
         
-        stage.setTitle(dessin.getNomDuFichier());
+        controller.setStage(stage);
         stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest(event -> {
-            boolean confirm =  Dialogues.confirmation();
+            boolean confirm =  Dialogues.quitterSauvegarde(controller);
             if(!confirm) {
             	event.consume();
             }

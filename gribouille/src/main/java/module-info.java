@@ -5,6 +5,7 @@ module iut.gon.gribouille {
 	requires javafx.graphics;
 	requires java.desktop;
 	requires javafx.base;
+	requires javafx.swing;
 
     opens iut.gon.gribouille to javafx.fxml;
     exports iut.gon.gribouille;
