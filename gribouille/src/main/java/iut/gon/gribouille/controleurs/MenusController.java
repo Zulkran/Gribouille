@@ -56,6 +56,6 @@ public class MenusController implements Initializable{
     }
     
     public void onQuitte() {
-    	Platform.exit();
+    	controller.onQuitte();
     }
 }

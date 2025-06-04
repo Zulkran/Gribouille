@@ -34,7 +34,7 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest(event -> {
-            boolean confirm =  Dialogues.confirmation();
+            boolean confirm =  Dialogues.quitterSauvegarde(controller);
             if(!confirm) {
             	event.consume();
             }

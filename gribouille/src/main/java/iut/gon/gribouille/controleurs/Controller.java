@@ -7,6 +7,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 
+import iut.gon.gribouille.Dialogues;
 import iut.gon.gribouille.modele.*;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -228,14 +229,16 @@ public class Controller implements Initializable{
 		}
 	}
 	
-	public void sauvegarde() {
+	public boolean sauvegarde() {
 		FileChooser fileChooser = new FileChooser();
 		fileChooser.setTitle("Save Resource File");
 		File selectedFile = fileChooser.showSaveDialog(null);
 		if (selectedFile != null) {
 			dessin.sauveSous(selectedFile.getAbsolutePath());
 			dessin.setNomDuFichier(selectedFile.getName());
+			return true;
 		}
+		return false;
 	}
 	
 	public void charge() {
@@ -255,6 +258,10 @@ public class Controller implements Initializable{
 						Bindings.concat('*',dessin.nomDuFichierProperty()))
 				.otherwise(
 						dessin.nomDuFichierProperty()));
+	}
+	
+	public void onQuitte() {
+		Dialogues.quitterSauvegarde(this);
 	}
 	
 	//public void change
